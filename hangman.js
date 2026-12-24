@@ -2,10 +2,16 @@
 let secretWord = "Apple";
 let hiddenWord = "";
 let mistakes = 0;
+let startDate;
+const MILLISECONDS_IN_SECOND = 1000;
+const SECONDS_IN_MINUTE = 60;
 
-function start() {
-hiddenWord = "_".repeat(secretWord.length);
+
+function start (){
+    startDate = new Date();
+    hiddenWord = "_".repeat(secretWord.length);
     render();
+
 }
 
 function renderWord() {
@@ -25,22 +31,23 @@ function renderKeyboard() {
 }
 
 function render() {
-
     document.body.innerHTML = '';
-     renderImage();
+    renderImage();
 
-      if (hiddenWord !== secretWord && mistakes < 7) {
+    if (hiddenWord !== secretWord && mistakes < 7) {
         renderKeyboard();
         renderWord();
     } else {
+        const duration = formatDuration(secondsFromDate(startDate));
+
         if (hiddenWord === secretWord) {
             document.body.innerHTML += `<h2>כל הכבוד! ניצחת!</h2>`;
         } else {
             document.body.innerHTML += `<h2>נפסלת! המילה הייתה: ${secretWord}</h2>`;
         }
+
+        document.body.innerHTML += `<p>משך המשחק: ${duration}</p>`;
     }
-
-
 }
 
 function chooseLetter(letter) {
@@ -69,4 +76,52 @@ function chooseLetter(letter) {
 
 }
 
+
+
+//ג1
+
+
+
+function secondsFromDate(date){
+   
+   const now = new Date();
+    const difference = now - date;
+
+    return Math.floor(difference / MILLISECONDS_IN_SECOND);
+}
+
+
+
+
+
+function formatDuration(num) {
+    const minutes = Math.floor(num / SECONDS_IN_MINUTE);
+    const seconds = num % SECONDS_IN_MINUTE;
+
+    if (minutes === 0 && seconds === 0)
+        return "0 שניות";
+
+    if (minutes === 0 && seconds === 1)
+        return "שנייה";
+
+    if (minutes === 0)
+        return `${seconds} שניות`;
+
+    if (minutes === 1 && seconds === 0)
+        return "דקה";
+
+    if (minutes === 1 && seconds === 1)
+        return "דקה ושנייה";
+
+    if (minutes === 1)
+        return `דקה ו-${seconds} שניות`;
+
+    if (seconds === 0)
+        return `${minutes} דקות`;
+
+    if (seconds === 1)
+        return `${minutes} דקות ושנייה`;
+
+    return `${minutes} דקות ו-${seconds} שניות`;
+}
 start();
