@@ -24,3 +24,45 @@ console.log(formatHebrewDate(new Date()))
 console.log(formatHebrewDate(addDays(new Date(),30)) )
 console.log(isWeekend(addDays(new Date(),30)))
 console.log(formatHebrewDate(new Date()))
+
+
+// א2
+const list = ["חלב", "לחם", "ביצים"];
+
+list.push("גבינה");
+list.unshift("מים");
+console.log(list.join(", "));
+const first = list.shift();
+const last = list.pop();
+console.log(`הוצאתי: ${first} , ${last}`);
+console.log(list);
+const num= list.indexOf("לחם");
+if(num!=-1){list.splice(num,1)}
+const eggs= list.indexOf("ביצים");
+if(eggs!=-1){list.splice(eggs+1,0,"שוקולד")}
+console.log(list);
+
+const sortedList=list.toSorted();
+const reversedList = list.toReversed();
+const copy = [...list];
+copy.push("עוגיות");
+console.log(list.length);
+console.log(copy.length);
+
+
+const newlist = list.with(0, "מלפפון");
+
+console.log(list);
+console.log(newlist);
+
+
+function  addItem(items, item){
+ const list = [...items]
+ list.push(item)
+  return list
+}
+let shopping = ["לחם", "ביצים"];
+shopping = addItem(shopping, "חלב");
+shopping = addItem(shopping, "גבינה");
+
+console.log(shopping);
